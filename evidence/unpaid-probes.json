@@ -1,0 +1,83 @@
+[
+  {
+    "resource": "brief",
+    "url": "https://www.blockchainiq.co/api/x402/v1/brief",
+    "readAt": "2026-11-27T19:49:24.296560+00:00",
+    "paymentSubmitted": false,
+    "signatureCreated": false,
+    "httpStatus": 402,
+    "x402Version": 2,
+    "accepts": [
+      {
+        "scheme": "exact",
+        "amount": "10000",
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+        "maxTimeoutSeconds": 300
+      },
+      {
+        "scheme": "exact",
+        "amount": "10000",
+        "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "payTo": "473o2o4QaubXvvAFr9jikTCEirA6xhpzMSBxJpbTocLf",
+        "maxTimeoutSeconds": 300
+      }
+    ]
+  },
+  {
+    "resource": "stablecoins",
+    "url": "https://www.blockchainiq.co/api/x402/v1/stablecoins",
+    "readAt": "2026-11-27T19:49:24.878035+00:00",
+    "paymentSubmitted": false,
+    "signatureCreated": false,
+    "httpStatus": 402,
+    "x402Version": 2,
+    "accepts": [
+      {
+        "scheme": "exact",
+        "amount": "20000",
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+        "maxTimeoutSeconds": 300
+      },
+      {
+        "scheme": "exact",
+        "amount": "20000",
+        "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "payTo": "473o2o4QaubXvvAFr9jikTCEirA6xhpzMSBxJpbTocLf",
+        "maxTimeoutSeconds": 300
+      }
+    ]
+  },
+  {
+    "resource": "x402-market",
+    "url": "https://www.blockchainiq.co/api/x402/v1/x402-market",
+    "readAt": "2026-11-27T19:49:25.758198+00:00",
+    "paymentSubmitted": false,
+    "signatureCreated": false,
+    "httpStatus": 402,
+    "x402Version": 2,
+    "accepts": [
+      {
+        "scheme": "exact",
+        "amount": "20000",
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+        "maxTimeoutSeconds": 300
+      },
+      {
+        "scheme": "exact",
+        "amount": "20000",
+        "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+        "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "payTo": "473o2o4QaubXvvAFr9jikTCEirA6xhpzMSBxJpbTocLf",
+        "maxTimeoutSeconds": 300
+      }
+    ]
+  }
+]

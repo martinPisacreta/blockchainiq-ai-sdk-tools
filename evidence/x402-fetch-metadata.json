@@ -1,0 +1,115 @@
+{
+  "bugs": {
+    "url": "https://github.com/x402-foundation/x402/issues"
+  },
+  "dist": {
+    "shasum": "31451a29d65798c28cc6eb62a6476f878ecb449f",
+    "tarball": "https://registry.npmjs.org/x402-fetch/-/x402-fetch-1.2.0.tgz",
+    "fileCount": 8,
+    "integrity": "sha512-CxCgPO4H4/ADZC31gSUCS/CipkUyppzMJRU3jGrEuhO+2k0optszH+kwO0XJ6pVyDprIT6PvGbmNJ4TGKSCAcQ==",
+    "signatures": [
+      {
+        "sig": "MEUCIQCbBMApQ3zyHihWz9P416rmEOlGLjUUGXy9YaqJ27C5ZgIgHXM/eVR3QI9jhoENf7TvQmt9s1whG9vFfwBWm+v4LWY=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "attestations": {
+      "url": "https://registry.npmjs.org/-/npm/v1/attestations/x402-fetch@1.2.0",
+      "provenance": {
+        "predicateType": "https://slsa.dev/provenance/v1"
+      }
+    },
+    "unpackedSize": 25750
+  },
+  "main": "./dist/cjs/index.js",
+  "name": "x402-fetch",
+  "_from": "file:x402-fetch-1.2.0.tgz",
+  "types": "./dist/index.d.ts",
+  "author": {
+    "name": "x402 Foundation"
+  },
+  "module": "./dist/esm/index.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.mts",
+        "default": "./dist/esm/index.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "license": "Apache-2.0",
+  "scripts": {
+    "lint": "eslint . --ext .ts --fix",
+    "test": "vitest run",
+    "build": "tsup",
+    "start": "tsx --env-file=.env index.ts",
+    "watch": "tsc --watch",
+    "format": "prettier -c .prettierrc --write \"**/*.{ts,js,cjs,json,md}\"",
+    "lint:check": "eslint . --ext .ts",
+    "test:watch": "vitest",
+    "format:check": "prettier -c .prettierrc --check \"**/*.{ts,js,cjs,json,md}\""
+  },
+  "_npmUser": {
+    "name": "GitHub Actions",
+    "email": "npm-oidc-no-reply@github.com",
+    "trustedPublisher": {
+      "id": "github",
+      "oidcConfigId": "oidc:f58d2399-3011-4404-89a3-b62a79cd2282"
+    }
+  },
+  "homepage": "https://github.com/x402-foundation/x402#readme",
+  "keywords": [],
+  "_resolved": "/tmp/7c2f2c9d62c4abb575ed9f3a89d535f7/x402-fetch-1.2.0.tgz",
+  "_integrity": "sha512-CxCgPO4H4/ADZC31gSUCS/CipkUyppzMJRU3jGrEuhO+2k0optszH+kwO0XJ6pVyDprIT6PvGbmNJ4TGKSCAcQ==",
+  "repository": {
+    "url": "git+https://github.com/x402-foundation/x402.git",
+    "type": "git"
+  },
+  "_npmVersion": "11.12.1",
+  "description": "x402 Payment Protocol",
+  "directories": {},
+  "maintainers": [
+    {
+      "name": "erik_cb",
+      "email": "erik.reppel@coinbase.com"
+    },
+    {
+      "name": "carsonroscoe_cb",
+      "email": "carson.roscoe@coinbase.com"
+    }
+  ],
+  "_nodeVersion": "24.14.1",
+  "dependencies": {
+    "zod": "^3.24.2",
+    "viem": "^2.21.26",
+    "x402": "^1.2.0"
+  },
+  "_hasShrinkwrap": false,
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "tsup": "^8.4.0",
+    "vite": "^6.2.6",
+    "eslint": "^9.24.0",
+    "vitest": "^3.0.5",
+    "prettier": "3.5.2",
+    "@eslint/js": "^9.24.0",
+    "typescript": "^5.7.3",
+    "@types/node": "^22.13.4",
+    "eslint-plugin-jsdoc": "^50.6.9",
+    "vite-tsconfig-paths": "^5.1.4",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-prettier": "^5.2.6",
+    "@typescript-eslint/parser": "^8.29.1",
+    "@typescript-eslint/eslint-plugin": "^8.29.1"
+  },
+  "_npmOperationalInternal": {
+    "tmp": "tmp/x402-fetch_1.2.0_1776321013512_0.14870198219217978",
+    "host": "s3://npm-registry-packages-npm-production"
+  },
+  "_id": "x402-fetch@1.2.0",
+  "version": "1.2.0"
+}

@@ -1,0 +1,219 @@
+{
+  "x402Version": 2,
+  "error": "Payment required",
+  "resource": {
+    "url": "https://www.blockchainiq.co/api/x402/v1/x402-market",
+    "description": "Parameter-free: the Blockchain IQ x402 Conformance Index in one call. The top 1,000 x402 sellers ranked by an A to F grade from our own daily unpaid probe of their listed endpoints: valid HTTP 402, x402 v2, payment terms, schema, 7-day uptime, price range, 30-day payers and calls, with method and sources. Dated each day; never sold when the probe is over 48 hours old. Use to screen endpoints for protocol conformance before an agent pays. JSON, no API key. $0.02 per call. Blockchain IQ.",
+    "mimeType": "application/json",
+    "serviceName": "x402 Seller Conformance Roster",
+    "tags": [
+      "x402",
+      "agents",
+      "directory",
+      "reliability",
+      "bazaar"
+    ]
+  },
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "amount": "20000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      }
+    },
+    {
+      "scheme": "exact",
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "amount": "20000",
+      "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "payTo": "473o2o4QaubXvvAFr9jikTCEirA6xhpzMSBxJpbTocLf",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP"
+      }
+    }
+  ],
+  "extensions": {
+    "bazaar": {
+      "info": {
+        "input": {
+          "type": "http",
+          "queryParams": {},
+          "method": "GET"
+        },
+        "output": {
+          "type": "json",
+          "example": {
+            "source": "Blockchain IQ",
+            "disclaimer": "Market data and analysis, not investment advice.",
+            "terms": "https://www.blockchainiq.co/terms",
+            "count": 1,
+            "data": {
+              "asOf": "2026-10-19",
+              "lastProbeAt": "2026-10-19T10:41:07.000Z",
+              "summary": {
+                "probeDay": "2026-10-19",
+                "lastProbeAt": "2026-10-19T10:41:07.000Z",
+                "sellers": 3120,
+                "testnetSellers": 58,
+                "resources": 25847,
+                "probed": 25847,
+                "valid402Pct": 94.1,
+                "v2Pct": 99.3,
+                "withSchemaPct": 61.4,
+                "warningCount": 0
+              },
+              "methodology": {
+                "version": "v1",
+                "scoreOutOf": 100,
+                "components": [
+                  {
+                    "key": "returns-402",
+                    "label": "The resource returns a valid x402 402 (HTTP 402 with payment requirements that parse); anything else scores 0, grade F",
+                    "points": 30
+                  },
+                  {
+                    "key": "x402-v2",
+                    "label": "The 402 speaks x402 protocol version 2",
+                    "points": 15
+                  },
+                  {
+                    "key": "valid-accepts",
+                    "label": "The first (primary) accepts entry has a valid scheme, network, asset and payTo",
+                    "points": 20
+                  },
+                  {
+                    "key": "matches-listing",
+                    "label": "The listing's primary offer is among the 402's accepts (same network, asset and payTo)",
+                    "points": 10
+                  },
+                  {
+                    "key": "schema",
+                    "label": "The 402 carries a Bazaar extension (or a v1 outputSchema) describing its input or output",
+                    "points": 15
+                  },
+                  {
+                    "key": "price",
+                    "label": "The price can be parsed",
+                    "points": 10
+                  }
+                ],
+                "grades": "A resource's grade, and a seller's grade from its mean score, use the same bands: A from 90, B from 75, C from 60, D from 40, otherwise F. An x402 v1 resource earns none of the 15 points for version 2, so it tops out at 85, grade B.",
+                "sellerScore": "A seller is one payTo wallet on one network. Its score is the mean of the scores of its listed resources, and its letter grade (A, B, C, D or F) is derived from that score.",
+                "ranking": "Sellers are ranked by score, highest first; ties are broken by unique payers in the last 30 days, then by calls in the last 30 days. A seller's payer count is the largest unique-payer count of any one of its endpoints, per Bazaar (payers of different endpoints overlap, so the counts are not added); its call count is the sum of its endpoints' 30-day calls, per Bazaar.",
+                "uptime7d": "The share of the seller's probes over its last seven daily probe rows that returned a valid x402 402.",
+                "probe": "One unpaid request, once a day, to every listed resource of a seller or, for a seller with more than 500 listed resources, to a sample of 500 (its most-called endpoints plus a rotating selection of the rest); the others are listed but not individually probed that day. The probe makes no payment.",
+                "url": "https://www.blockchainiq.co/x402/index#methodology"
+              },
+              "attribution": {
+                "required": "Data: x402-list.com (CC BY 4.0)",
+                "sources": [
+                  {
+                    "id": "x402-list",
+                    "name": "x402-list.com",
+                    "url": "https://x402-list.com",
+                    "note": "Independent x402 directory, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Its service data is copied daily and reformatted; the grades and ranks here are computed by Blockchain IQ, not by x402-list.com."
+                  },
+                  {
+                    "id": "cdp-discovery",
+                    "name": "Coinbase CDP x402 discovery (Bazaar)",
+                    "url": "https://docs.cdp.coinbase.com/x402/buyer/discover-services",
+                    "note": "Listed resources, payTo addresses and the 30-day call and unique-payer counts."
+                  },
+                  {
+                    "id": "probe",
+                    "name": "Blockchain IQ daily probe",
+                    "url": "https://www.blockchainiq.co/x402/index",
+                    "note": "An unpaid request to every listed resource, scored by methodology v1."
+                  }
+                ],
+                "note": "A conformance grade describes how a listed endpoint answered the x402 handshake on the probe day. It is not a rating of the seller, its data or its safety, and it is not investment advice."
+              },
+              "sellers": [
+                {
+                  "rank": 1,
+                  "testnet": false,
+                  "payTo": "0x00000000000000000000000000000000000a11ce",
+                  "network": "eip155:8453",
+                  "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                  "scheme": "exact",
+                  "grade": "A",
+                  "score": 100,
+                  "resources": 12,
+                  "hosts": 1,
+                  "hostnames": [
+                    "api.example.com"
+                  ],
+                  "serviceNames": [
+                    "Example Data API"
+                  ],
+                  "uptime7d": 1,
+                  "firstSeenDay": "2026-09-02",
+                  "lastSeenAt": "2026-10-19T10:41:07.000Z",
+                  "minPriceUsd": 0.001,
+                  "maxPriceUsd": 0.05,
+                  "l30Payers": 41,
+                  "l30Calls": 1873,
+                  "sampleResource": "https://api.example.com/v1/prices"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "http"
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "GET"
+                ]
+              },
+              "queryParams": {
+                "type": "object",
+                "properties": {}
+              }
+            },
+            "required": [
+              "type",
+              "method"
+            ],
+            "additionalProperties": false
+          },
+          "output": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "example": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "input"
+        ]
+      }
+    }
+  }
+}

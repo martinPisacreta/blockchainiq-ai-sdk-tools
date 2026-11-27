@@ -1,0 +1,268 @@
+TAP version 13
+# Subtest: missing credentials select dry-run even when payment is requested
+ok 1 - missing credentials select dry-run even when payment is requested
+  ---
+  duration_ms: 0.8645
+  type: 'test'
+  ...
+# Subtest: explicit dry-run discards credentials without parsing them
+ok 2 - explicit dry-run discards credentials without parsing them
+  ---
+  duration_ms: 0.1427
+  type: 'test'
+  ...
+# Subtest: invalid configuration fails before any request
+ok 3 - invalid configuration fails before any request
+  ---
+  duration_ms: 0.355
+  type: 'test'
+  ...
+# Subtest: the client returns a dry-run quote without exposing credentials
+ok 4 - the client returns a dry-run quote without exposing credentials
+  ---
+  duration_ms: 19.8478
+  type: 'test'
+  ...
+# Subtest: requested paid mode rejects an over-cap quote before the transport blocker
+ok 5 - requested paid mode rejects an over-cap quote before the transport blocker
+  ---
+  duration_ms: 3.1558
+  type: 'test'
+  ...
+# Subtest: paid client rejects a missing resource binding before signer loading
+ok 6 - paid client rejects a missing resource binding before signer loading
+  ---
+  duration_ms: 0.5198
+  type: 'test'
+  ...
+# Subtest: simulated signer produces a v2 retry without claiming verified settlement
+ok 7 - simulated signer produces a v2 retry without claiming verified settlement
+  ---
+  duration_ms: 22.9451
+  type: 'test'
+  ...
+# Subtest: a second 402 is returned without another signing attempt or request
+ok 8 - a second 402 is returned without another signing attempt or request
+  ---
+  duration_ms: 1.426
+  type: 'test'
+  ...
+# Subtest: a signed transport failure reports unknown settlement without retrying
+ok 9 - a signed transport failure reports unknown settlement without retrying
+  ---
+  duration_ms: 1.8566
+  type: 'test'
+  ...
+# Subtest: a signed response body failure reports unknown settlement without retrying
+ok 10 - a signed response body failure reports unknown settlement without retrying
+  ---
+  duration_ms: 1.2285
+  type: 'test'
+  ...
+# Subtest: paid policy rejects one atomic unit above the default cap before signer loading
+ok 11 - paid policy rejects one atomic unit above the default cap before signer loading
+  ---
+  duration_ms: 20.0971
+  type: 'test'
+  ...
+# Subtest: paid policy rejects an unexpected payment destination before signer loading
+ok 12 - paid policy rejects an unexpected payment destination before signer loading
+  ---
+  duration_ms: 0.5255
+  type: 'test'
+  ...
+# Subtest: paid policy rejects a different resource URL before signer loading
+ok 13 - paid policy rejects a different resource URL before signer loading
+  ---
+  duration_ms: 0.7219
+  type: 'test'
+  ...
+# Subtest: paid policy rejects an unexpected authorization domain name before signer loading
+ok 14 - paid policy rejects an unexpected authorization domain name before signer loading
+  ---
+  duration_ms: 0.5096
+  type: 'test'
+  ...
+# Subtest: paid policy rejects an unexpected authorization domain version before signer loading
+ok 15 - paid policy rejects an unexpected authorization domain version before signer loading
+  ---
+  duration_ms: 1.4039
+  type: 'test'
+  ...
+# Subtest: paid policy rejects an excessive authorization lifetime before signer loading
+ok 16 - paid policy rejects an excessive authorization lifetime before signer loading
+  ---
+  duration_ms: 0.5693
+  type: 'test'
+  ...
+# Subtest: paid policy rejects an unsupported network before signer loading
+ok 17 - paid policy rejects an unsupported network before signer loading
+  ---
+  duration_ms: 0.5012
+  type: 'test'
+  ...
+# Subtest: an invalid cap fails before an HTTP request
+ok 18 - an invalid cap fails before an HTTP request
+  ---
+  duration_ms: 0.1971
+  type: 'test'
+  ...
+# Subtest: an unsigned HTTP failure does not load a signer or retry
+ok 19 - an unsigned HTTP failure does not load a signer or retry
+  ---
+  duration_ms: 1.5045
+  type: 'test'
+  ...
+# Subtest: an unsigned success returns data without loading a signer
+ok 20 - an unsigned success returns data without loading a signer
+  ---
+  duration_ms: 1.9673
+  type: 'test'
+  ...
+# Subtest: USD conversion preserves every USDC atomic unit
+ok 21 - USD conversion preserves every USDC atomic unit
+  ---
+  duration_ms: 0.9954
+  type: 'test'
+  ...
+# Subtest: invalid caps fail closed
+ok 22 - invalid caps fail closed
+  ---
+  duration_ms: 0.6528
+  type: 'test'
+  ...
+# Subtest: a quote at the cap is allowed; one atomic unit above is refused
+ok 23 - a quote at the cap is allowed; one atomic unit above is refused
+  ---
+  duration_ms: 1.4525
+  type: 'test'
+  ...
+# Subtest: expensive catalog prices cannot pass the default cap
+ok 24 - expensive catalog prices cannot pass the default cap
+  ---
+  duration_ms: 0.375
+  type: 'test'
+  ...
+# Subtest: only the approved network, asset and scheme are eligible
+ok 25 - only the approved network, asset and scheme are eligible
+  ---
+  duration_ms: 0.1867
+  type: 'test'
+  ...
+# Subtest: malformed supported requirements are rejected
+ok 26 - malformed supported requirements are rejected
+  ---
+  duration_ms: 0.2761
+  type: 'test'
+  ...
+# Subtest: PAYMENT-REQUIRED is decoded without a wallet or signer
+ok 27 - PAYMENT-REQUIRED is decoded without a wallet or signer
+  ---
+  duration_ms: 20.7009
+  type: 'test'
+  ...
+# Subtest: a malformed payment header cannot fall back to a valid body
+ok 28 - a malformed payment header cannot fall back to a valid body
+  ---
+  duration_ms: 1.063
+  type: 'test'
+  ...
+# Subtest: JSON challenge fallback requires HTTP 402 and x402 v2
+ok 29 - JSON challenge fallback requires HTTP 402 and x402 v2
+  ---
+  duration_ms: 2.2081
+  type: 'test'
+  ...
+# Subtest: dry-run sends one unsigned request and reports the challenge
+ok 30 - dry-run sends one unsigned request and reports the challenge
+  ---
+  duration_ms: 20.7071
+  type: 'test'
+  ...
+# Subtest: an over-cap challenge is reported without a retry
+ok 31 - an over-cap challenge is reported without a retry
+  ---
+  duration_ms: 0.3526
+  type: 'test'
+  ...
+# Subtest: invalid caps and resource IDs fail before any HTTP request
+ok 32 - invalid caps and resource IDs fail before any HTTP request
+  ---
+  duration_ms: 0.4393
+  type: 'test'
+  ...
+# Subtest: HTTP failures do not trigger a payment or retry
+ok 33 - HTTP failures do not trigger a payment or retry
+  ---
+  duration_ms: 0.26
+  type: 'test'
+  ...
+# Subtest: an unpaid success remains explicitly unsigned
+ok 34 - an unpaid success remains explicitly unsigned
+  ---
+  duration_ms: 1.5183
+  type: 'test'
+  ...
+# Subtest: catalog validation rejects missing resource lists and HTTP errors
+ok 35 - catalog validation rejects missing resource lists and HTTP errors
+  ---
+  duration_ms: 0.4871
+  type: 'test'
+  ...
+# Subtest: live: free catalog contains the three supported resources
+ok 36 - live: free catalog contains the three supported resources # SKIP
+  ---
+  duration_ms: 0.0708
+  type: 'test'
+  ...
+# Subtest: live: brief returns an unsigned x402 v2 challenge
+ok 37 - live: brief returns an unsigned x402 v2 challenge # SKIP
+  ---
+  duration_ms: 0.0715
+  type: 'test'
+  ...
+# Subtest: live: stablecoins returns an unsigned x402 v2 challenge
+ok 38 - live: stablecoins returns an unsigned x402 v2 challenge # SKIP
+  ---
+  duration_ms: 0.2054
+  type: 'test'
+  ...
+# Subtest: live: x402-market returns an unsigned x402 v2 challenge
+ok 39 - live: x402-market returns an unsigned x402 v2 challenge # SKIP
+  ---
+  duration_ms: 0.2724
+  type: 'test'
+  ...
+# Subtest: creating SDK tools performs no client operations
+ok 40 - creating SDK tools performs no client operations
+  ---
+  duration_ms: 1.5217
+  type: 'test'
+  ...
+# Subtest: SDK tool execution routes each request and preserves unsigned results
+ok 41 - SDK tool execution routes each request and preserves unsigned results
+  ---
+  duration_ms: 0.5856
+  type: 'test'
+  ...
+# Subtest: tool schemas reject model-supplied payment and destination overrides
+ok 42 - tool schemas reject model-supplied payment and destination overrides
+  ---
+  duration_ms: 2.8098
+  type: 'test'
+  ...
+# Subtest: SDK execution propagates payment-policy rejection without fabricating a result
+ok 43 - SDK execution propagates payment-policy rejection without fabricating a result
+  ---
+  duration_ms: 0.6533
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 4
+# todo 0
+# duration_ms 258.4133

@@ -1,0 +1,244 @@
+Generate test runtime without type checking
+(node:1586086) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1586094) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Type stripping only; full TypeScript compilation remains pending.
+(node:1586094) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+
+Exit code: 0
+$ node --test evidence/core-runtime/test/payment-policy.test.js evidence/core-runtime/test/probe.test.js evidence/core-runtime/test/client.test.js evidence/core-runtime/test/paid.test.js
+(node:1586103) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1586120) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:1586127) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: missing credentials select dry-run even when payment is requested
+ok 1 - missing credentials select dry-run even when payment is requested
+  ---
+  duration_ms: 0.9019
+  type: 'test'
+  ...
+# Subtest: explicit dry-run discards credentials without parsing them
+ok 2 - explicit dry-run discards credentials without parsing them
+  ---
+  duration_ms: 0.1508
+  type: 'test'
+  ...
+# Subtest: invalid configuration fails before any request
+ok 3 - invalid configuration fails before any request
+  ---
+  duration_ms: 0.2896
+  type: 'test'
+  ...
+# Subtest: the client returns a dry-run quote without exposing credentials
+ok 4 - the client returns a dry-run quote without exposing credentials
+  ---
+  duration_ms: 2.6284
+  type: 'test'
+  ...
+# Subtest: requested paid mode rejects an over-cap quote before the transport blocker
+ok 5 - requested paid mode rejects an over-cap quote before the transport blocker
+  ---
+  duration_ms: 0.8296
+  type: 'test'
+  ...
+# Subtest: unfinished paid transport fails explicitly without a signed retry
+ok 6 - unfinished paid transport fails explicitly without a signed retry
+  ---
+  duration_ms: 0.396
+  type: 'test'
+  ...
+# (node:1586135) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: paid policy rejects one atomic unit above the default cap before signer loading
+ok 7 - paid policy rejects one atomic unit above the default cap before signer loading
+  ---
+  duration_ms: 3.3843
+  type: 'test'
+  ...
+# Subtest: paid policy rejects an unexpected payment destination before signer loading
+ok 8 - paid policy rejects an unexpected payment destination before signer loading
+  ---
+  duration_ms: 0.3732
+  type: 'test'
+  ...
+# Subtest: paid policy rejects a different resource URL before signer loading
+ok 9 - paid policy rejects a different resource URL before signer loading
+  ---
+  duration_ms: 0.2651
+  type: 'test'
+  ...
+# Subtest: paid policy rejects an unexpected authorization domain name before signer loading
+ok 10 - paid policy rejects an unexpected authorization domain name before signer loading
+  ---
+  duration_ms: 0.2983
+  type: 'test'
+  ...
+# Subtest: paid policy rejects an unexpected authorization domain version before signer loading
+ok 11 - paid policy rejects an unexpected authorization domain version before signer loading
+  ---
+  duration_ms: 0.377
+  type: 'test'
+  ...
+# Subtest: paid policy rejects an excessive authorization lifetime before signer loading
+ok 12 - paid policy rejects an excessive authorization lifetime before signer loading
+  ---
+  duration_ms: 0.3285
+  type: 'test'
+  ...
+# Subtest: paid policy rejects an unsupported network before signer loading
+ok 13 - paid policy rejects an unsupported network before signer loading
+  ---
+  duration_ms: 0.195
+  type: 'test'
+  ...
+# Subtest: an invalid cap fails before an HTTP request
+ok 14 - an invalid cap fails before an HTTP request
+  ---
+  duration_ms: 0.1397
+  type: 'test'
+  ...
+# Subtest: an unsigned HTTP failure does not load a signer or retry
+ok 15 - an unsigned HTTP failure does not load a signer or retry
+  ---
+  duration_ms: 1.0187
+  type: 'test'
+  ...
+# Subtest: an unsigned success returns data without loading a signer
+ok 16 - an unsigned success returns data without loading a signer
+  ---
+  duration_ms: 1.2898
+  type: 'test'
+  ...
+# (node:1586143) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: USD conversion preserves every USDC atomic unit
+ok 17 - USD conversion preserves every USDC atomic unit
+  ---
+  duration_ms: 0.7872
+  type: 'test'
+  ...
+# Subtest: invalid caps fail closed
+ok 18 - invalid caps fail closed
+  ---
+  duration_ms: 0.1909
+  type: 'test'
+  ...
+# Subtest: a quote at the cap is allowed; one atomic unit above is refused
+ok 19 - a quote at the cap is allowed; one atomic unit above is refused
+  ---
+  duration_ms: 0.4546
+  type: 'test'
+  ...
+# Subtest: expensive catalog prices cannot pass the default cap
+ok 20 - expensive catalog prices cannot pass the default cap
+  ---
+  duration_ms: 0.2065
+  type: 'test'
+  ...
+# Subtest: only the approved network, asset and scheme are eligible
+ok 21 - only the approved network, asset and scheme are eligible
+  ---
+  duration_ms: 0.1294
+  type: 'test'
+  ...
+# Subtest: malformed supported requirements are rejected
+ok 22 - malformed supported requirements are rejected
+  ---
+  duration_ms: 0.2199
+  type: 'test'
+  ...
+# Subtest: PAYMENT-REQUIRED is decoded without a wallet or signer
+ok 23 - PAYMENT-REQUIRED is decoded without a wallet or signer
+  ---
+  duration_ms: 1.0388
+  type: 'test'
+  ...
+# Subtest: a malformed payment header cannot fall back to a valid body
+ok 24 - a malformed payment header cannot fall back to a valid body
+  ---
+  duration_ms: 0.8963
+  type: 'test'
+  ...
+# Subtest: JSON challenge fallback requires HTTP 402 and x402 v2
+ok 25 - JSON challenge fallback requires HTTP 402 and x402 v2
+  ---
+  duration_ms: 1.8727
+  type: 'test'
+  ...
+# (node:1586151) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: dry-run sends one unsigned request and reports the challenge
+ok 26 - dry-run sends one unsigned request and reports the challenge
+  ---
+  duration_ms: 3.1339
+  type: 'test'
+  ...
+# Subtest: an over-cap challenge is reported without a retry
+ok 27 - an over-cap challenge is reported without a retry
+  ---
+  duration_ms: 0.3547
+  type: 'test'
+  ...
+# Subtest: invalid caps and resource IDs fail before any HTTP request
+ok 28 - invalid caps and resource IDs fail before any HTTP request
+  ---
+  duration_ms: 0.4701
+  type: 'test'
+  ...
+# Subtest: HTTP failures do not trigger a payment or retry
+ok 29 - HTTP failures do not trigger a payment or retry
+  ---
+  duration_ms: 0.3147
+  type: 'test'
+  ...
+# Subtest: an unpaid success remains explicitly unsigned
+ok 30 - an unpaid success remains explicitly unsigned
+  ---
+  duration_ms: 1.4248
+  type: 'test'
+  ...
+# Subtest: catalog validation rejects missing resource lists and HTTP errors
+ok 31 - catalog validation rejects missing resource lists and HTTP errors
+  ---
+  duration_ms: 0.3943
+  type: 'test'
+  ...
+# Subtest: live: free catalog contains the three supported resources
+ok 32 - live: free catalog contains the three supported resources # SKIP
+  ---
+  duration_ms: 0.0548
+  type: 'test'
+  ...
+# Subtest: live: brief returns an unsigned x402 v2 challenge
+ok 33 - live: brief returns an unsigned x402 v2 challenge # SKIP
+  ---
+  duration_ms: 0.0517
+  type: 'test'
+  ...
+# Subtest: live: stablecoins returns an unsigned x402 v2 challenge
+ok 34 - live: stablecoins returns an unsigned x402 v2 challenge # SKIP
+  ---
+  duration_ms: 0.1821
+  type: 'test'
+  ...
+# Subtest: live: x402-market returns an unsigned x402 v2 challenge
+ok 35 - live: x402-market returns an unsigned x402 v2 challenge # SKIP
+  ---
+  duration_ms: 0.2704
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 4
+# todo 0
+# duration_ms 372.7572
+
+Exit code: 0
