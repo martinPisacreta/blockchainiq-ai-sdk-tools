@@ -35,20 +35,17 @@ node scripts/test-core.mjs
 
 The runner strips types into `evidence/core-runtime`, removes the payment key from the test environment and disables live tests. It saves output to `evidence/core-runner-tests.txt`. It does not type-check the package or exercise the AI SDK tools.
 
-Before adding this runner, the integrated client passed 31 local tests with four live tests skipped. Evidence: `evidence/integrated-client-tests.txt`. An earlier execution passed the free catalog and three real unsigned 402 tests; see `evidence/native-node-tests.txt`. Those results do not establish signing or settlement compatibility.
+Evidence of each run is kept in `evidence/` (full build: `full-build-tests.txt` and `full-build-live-unsigned-tests.txt`). These results do not establish signing or settlement compatibility.
 
 ## Full setup and example
 
-Dependency installation previously exited with code 137, and disk space subsequently fell to 88 MB. Check available space before another installation; this project's preparation threshold is 580 MiB. Once resources are available:
-
 ```sh
-npm install --ignore-scripts --no-audit --no-fund ai zod viem
-npm install --save-dev --ignore-scripts --no-audit --no-fund typescript @types/node
-npm run build
-npm test
+npm ci --ignore-scripts
+npm test                      # 39 offline tests, live tests skipped
+BIQ_LIVE_TESTS=1 npm test     # adds 4 unsigned checks against the real API
 ```
 
-The custom v2 transport does not use the inspected legacy `x402-fetch` wrapper. The commands above and a clean-directory setup remain unverified.
+No test signs or pays. `BIQ_PRIVATE_KEY` is removed from the test environment by the dependency-free runner and is never needed by the suite.
 
 After a successful build, configure an available AI Gateway model and credential:
 
