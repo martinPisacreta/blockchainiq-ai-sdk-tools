@@ -68,7 +68,7 @@ The pinned recipient is `0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e`, observed i
 
 No signature or payment was created during validation. The tests stop before signer loading and do not validate the successful paid path. Returned paid responses explicitly keep `settlementVerified: false`. A future authorized paid check must inspect settlement evidence and independently verify the Base transaction, USDC amount and recipient. HTTP 200 alone does not prove settlement.
 
-Remaining work includes full compilation, SDK integration validation, signing and retry validation, and a clean-directory setup. Real settlement and submission remain pending.
+Validated: TypeScript compilation, the 39 offline tests (including the AI SDK tool wrappers) and a clean `npm ci` install in CI. Not validated yet: a real signed payment, the signed retry against the live API, settlement on Base, and the example with a real model.
 
 ## License
 
